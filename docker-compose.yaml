@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: credpal-fx-db
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - '5435:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
